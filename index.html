@@ -1,0 +1,507 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Admantra Media: get seen, get chosen</title>
+<meta name="description" content="Admantra Media, Nagpur: performance marketing, personal branding, AI search ranking and product photoshoots.">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,800&family=DM+Sans:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#fdfcfc;--ink:#141113;--v:#cc1417;--c:#ff6b6b;--y:#ffd04a;--m:#bff0dc;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:86px;scroll-padding-bottom:96px}
+body{background:var(--bg);color:var(--ink);font:400 17px/1.6 "DM Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Bricolage Grotesque",system-ui,sans-serif;line-height:1.06;letter-spacing:-.02em}
+a,button{font:600 16px "DM Sans",system-ui,sans-serif;cursor:pointer}
+a:focus-visible,button:focus-visible{outline:3px solid var(--v);outline-offset:3px}
+.wrap{max-width:1120px;margin:auto;padding:0 22px}
+#services,#contact,#p-about,#p-work{scroll-margin-top:84px}
+
+.topbar{position:sticky;top:env(safe-area-inset-top,0px);z-index:10;background:var(--bg);border-bottom:1px solid rgba(20,17,19,.08)}
+nav.wrap{display:flex;justify-content:space-between;align-items:center;gap:16px;padding-top:12px;padding-bottom:12px;position:relative;z-index:2}
+.brand{display:inline-flex;align-items:center;flex-shrink:0;text-decoration:none}
+.brand img{display:block;width:min(190px,46vw);max-height:52px;height:auto;object-fit:contain;mix-blend-mode:multiply;transition:scale .2s}
+.menu{display:flex;align-items:center;gap:22px}
+.menu a:not(.btn){color:var(--ink);text-decoration:none;padding:8px 0;border-bottom:3px solid transparent;white-space:nowrap;transition:border-color .2s,color .2s}
+.menu a:not(.btn):hover,.menu a.on{border-color:var(--v)}
+.menu .btn{white-space:nowrap;flex-shrink:0}
+.menu .btn.on{background:var(--ink);color:#fff}
+
+.btn{display:inline-block;background:var(--v);color:#fff;border:2px solid var(--ink);border-radius:99px;padding:13px 24px;text-decoration:none;box-shadow:4px 4px 0 var(--ink);transition:transform .15s,box-shadow .15s,background-color .2s,color .2s}
+.btn:hover{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
+.alt{background:#fff;color:var(--ink)}
+
+.hero{position:relative;min-height:min(82vh,760px);display:flex;align-items:center;padding:36px 0 44px}
+canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.hero .wrap{position:relative;width:100%;text-align:center}
+h1{font-size:clamp(44px,8.5vw,104px)}
+.slot{display:block;height:1.18em;overflow:hidden;color:var(--v)}
+.slot span{display:block;animation:roll 8s cubic-bezier(.8,-.3,.2,1.3) infinite}
+.slot i{display:block;font-style:normal;height:1.18em;white-space:nowrap}
+@keyframes roll{0%,18%{transform:none}25%,43%{transform:translateY(-1.18em)}50%,68%{transform:translateY(-2.36em)}75%,93%{transform:translateY(-3.54em)}100%{transform:translateY(-4.72em)}}
+.lead{max-width:600px;margin:18px auto 28px;font-size:19px}
+.row{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+.tips{max-width:680px;margin:44px auto 0;background:#fff;border:2px solid var(--ink);border-radius:24px;padding:22px;box-shadow:8px 8px 0 var(--y)}
+.tips .row{margin-top:12px}
+.tips button{border:2px solid var(--ink);background:#fff;border-radius:99px;padding:8px 16px;color:var(--ink)}
+.tips button[aria-pressed=true]{background:var(--y)}
+#tip{margin-top:14px;min-height:48px}
+#tip.pop{animation:pop .45s cubic-bezier(.2,1.8,.4,1)}
+@keyframes pop{from{transform:scale(.85);opacity:0}}
+
+.services{padding:52px 0}
+h2{font-size:clamp(36px,5.5vw,68px);max-width:760px;margin-bottom:28px;padding-bottom:10px;line-height:1.12;background:linear-gradient(var(--y),var(--y)) left bottom/0 8px no-repeat;width:fit-content;max-width:100%;transition:background-size 1s .2s}
+h2.seen{background-size:100% 8px}
+
+.cards-stack{position:relative;padding-bottom:0}
+.card{position:sticky;top:calc(88px + var(--i)*16px);z-index:calc(1 + var(--i));display:grid;grid-template-columns:1.2fr 1fr;gap:28px;align-items:center;min-height:360px;margin-bottom:28px;padding:36px;border:2px solid var(--ink);border-radius:28px;background:var(--bg2)}
+.card:last-child{margin-bottom:0}
+.card h3{font-size:clamp(28px,3.6vw,46px);margin-bottom:12px}
+.card p{margin-bottom:22px;max-width:46ch}
+.art{height:240px;background:#fff;border:2px solid var(--ink);border-radius:20px;display:flex;align-items:center;justify-content:center;gap:14px;overflow:hidden;position:relative;padding:20px}
+.bar{width:36px;background:var(--v);border-radius:8px 8px 0 0;align-self:flex-end;animation:grow 1.8s ease-in-out infinite alternate}
+@keyframes grow{from{height:15%}}
+.face{width:86px;height:86px;border-radius:50%;background:var(--c);border:2px solid var(--ink)}
+.ring{position:absolute;width:190px;height:190px;border:3px dashed var(--ink);border-radius:50%;animation:spin 9s linear infinite}
+.ring:after{content:"★";position:absolute;top:-16px;left:80px;font-size:28px;color:var(--v)}
+@keyframes spin{to{transform:rotate(1turn)}}
+.chat{flex-direction:column;align-items:stretch}
+.chat div{padding:10px 14px;border-radius:14px;background:var(--m);animation:say 5s infinite both}
+.chat div:first-child{align-self:flex-end;background:#ffe1e1}
+.chat div+div{animation-delay:.9s}
+@keyframes say{0%{opacity:0;transform:translateY(20px)}12%,90%{opacity:1;transform:none}100%{opacity:0}}
+.flash{position:absolute;inset:0;background:var(--y);opacity:0;pointer-events:none;animation:flash 3s infinite}
+@keyframes flash{0%,86%,100%{opacity:0}90%{opacity:.85}}
+.end{position:relative;z-index:5;text-align:center;padding:36px 0 0}
+.end .row{margin-top:16px}
+@media(max-width:720px){.card{position:static;grid-template-columns:1fr;padding:24px}}
+@media(prefers-reduced-motion:reduce){*:not(.band-track){animation:none!important}}
+
+.sec{padding:52px 0}.sec>p{max-width:56ch;margin:-14px 0 24px}
+.venn{display:flex;justify-content:center;padding:20px 0;overflow:visible}
+.venn button{--x:0px;width:min(30vw,240px);aspect-ratio:1;border-radius:50%;border:3px solid var(--ink);color:var(--ink);font:800 clamp(15px,2.5vw,26px) "Bricolage Grotesque",sans-serif;margin:0 -2vw;mix-blend-mode:multiply;background:#ffd5d5;transform:translateX(var(--x));transition:transform 1s cubic-bezier(.3,1.6,.4,1),scale .25s,background-color .2s}
+.venn button:nth-child(2){background:#ffe9a8}.venn button:nth-child(3){background:#cdf3e3}
+.venn button[aria-pressed=true]{outline:4px solid var(--v);outline-offset:2px}
+.venn:not(.in) button:first-child{--x:-8vw}.venn:not(.in) button:last-child{--x:8vw}
+#mix{text-align:center;min-height:56px;margin:14px auto 0;max-width:52ch}
+
+.six{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr));gap:18px;perspective:900px}
+.flip{height:190px;border:0;background:none;color:var(--ink);position:relative;transform-style:preserve-3d;-webkit-transform-style:preserve-3d;transform:rotateY(0deg);transition:transform .7s cubic-bezier(.3,1.5,.4,1),translate .25s,scale .25s}
+.flip span{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;padding:22px;border:2px solid var(--ink);border-radius:22px;background:#fff;box-shadow:5px 5px 0 var(--v);backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.flip span:first-child{font:800 28px/1.1 "Bricolage Grotesque",sans-serif}
+.flip span+span{transform:rotateY(180deg);background:var(--ink);color:#fff}
+.flip[aria-pressed=true]{transform:rotateY(180deg)}
+
+.who{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:24px}.who button{border:2px solid var(--ink);background:#fff;color:var(--ink);border-radius:99px;padding:11px 18px}.who button[aria-pressed=true]{background:var(--ink);color:#fff}
+#whoBox{background:#ffe1e1;border:2px solid var(--ink);border-radius:28px;padding:36px;box-shadow:8px 8px 0 var(--ink);min-height:250px}#whoBox h3{font-size:clamp(28px,4vw,48px);margin-bottom:12px}#whoBox p{max-width:52ch;margin-bottom:22px}
+#whoBox.pop{animation:pop .45s cubic-bezier(.2,1.8,.4,1)}
+
+.steps{--track:100%;list-style:none;padding:0;margin:0 0 28px;position:relative;max-width:760px}
+.steps:before,#fill{content:"";position:absolute;left:25px;top:22px;width:6px;height:var(--track);border-radius:9px;background:#eadfe0}
+#fill{background:var(--v);height:0}
+.steps li{position:relative;padding:0 0 42px 82px;opacity:.35;transform:translateX(30px);transition:.5s cubic-bezier(.3,1.6,.4,1)}
+.steps li:last-child{padding-bottom:0}
+.steps li.on{opacity:1;transform:none}
+.steps b{position:absolute;left:0;top:-6px;width:56px;height:56px;border-radius:50%;border:2px solid var(--ink);background:#fff;display:grid;place-items:center;font-size:22px}
+.steps li.on b{background:var(--y);animation:pop .5s}
+.steps h3{font-size:30px;margin-bottom:6px}
+
+.contact{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:40px;align-items:stretch}
+.contact h2{margin-bottom:18px}
+.contact a:not(.btn){color:var(--ink);overflow-wrap:anywhere}
+.info{display:flex;flex-direction:column}
+.info p{margin-bottom:16px}
+.ways{display:grid;gap:14px;margin-top:auto;padding-top:12px}
+.ways>*{display:block;background:#fff;border:2px solid var(--ink);border-radius:18px;padding:16px 20px;font-weight:600;text-decoration:none;overflow-wrap:anywhere;transition:translate .25s,box-shadow .25s}
+.ways small{display:block;font-weight:400;font-size:14px}
+.ways a:hover{translate:6px 0;box-shadow:-6px 6px 0 var(--v)}
+
+form{display:grid;align-content:start;gap:18px;background:#fff;border:2px solid var(--ink);border-radius:28px;padding:28px;box-shadow:8px 8px 0 var(--v)}
+form h3{font-size:30px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+label{font-weight:600}
+input,textarea{display:block;width:100%;margin-top:4px;padding:12px;font:inherit;border:2px solid var(--ink);border-radius:12px;background:var(--bg);color:var(--ink)}
+fieldset{border:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+legend{font-weight:600;margin-bottom:8px}
+fieldset input{position:absolute;opacity:0;width:1px}
+fieldset span{display:block;padding:7px 14px;border:2px solid var(--ink);border-radius:99px;cursor:pointer}
+fieldset input:checked+span{background:var(--y)}
+fieldset input:focus-visible+span{outline:3px solid var(--v);outline-offset:2px}
+form .btn{width:100%}
+#sent{text-align:center;font-size:15px}
+
+footer.wrap{border-top:2px solid var(--ink);padding-top:28px;padding-bottom:40px;margin-top:0}
+footer a{color:var(--ink);margin-right:18px;display:inline-block;padding:6px 0}
+
+main.services,.sec{--tint:#fff;background:var(--tint);box-shadow:0 0 0 100vmax var(--tint);clip-path:inset(0 -100vmax)}
+.sec.a{--tint:#fff0f0}.sec.b{--tint:#fff8e1}
+
+.band{overflow:hidden;background:var(--ink);color:#fff;border-block:5px solid var(--v);padding:15px 0;white-space:nowrap;position:relative;z-index:1;display:flex}
+.band.red{background:var(--v);border-color:var(--ink)}
+.band-track{display:flex;width:max-content;font:800 23px "Bricolage Grotesque",sans-serif;letter-spacing:.01em;will-change:transform;animation:run 28s linear infinite}
+.band-track span{flex-shrink:0;white-space:pre}
+.band.red .band-track{animation-direction:reverse}
+.band:hover .band-track{animation-play-state:paused}
+@keyframes run{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+#bar{position:fixed;top:env(safe-area-inset-top,0px);left:0;height:5px;width:100%;background:var(--v);transform-origin:left;transform:scaleX(0);z-index:12;pointer-events:none}
+.card,.who button,.art,input,textarea,#whoBox,form,.steps li b{transition:translate .25s,scale .25s,box-shadow .25s,background-color .2s}
+@media(hover:hover){.card:hover{box-shadow:12px 12px 0 var(--ink);translate:-4px -4px}.card:hover .art{translate:0 -2px;scale:1.015}.flip:hover{translate:0 -6px;scale:1.02}.who button:hover{translate:0 -4px;background:var(--y);color:var(--ink)}.venn button:hover{scale:1.07;z-index:1}#whoBox:hover,form:hover{translate:-3px -3px;box-shadow:13px 13px 0 var(--v)}.steps li:hover b{scale:1.14}footer a:hover,.contact a:not(.btn):hover{color:var(--v);text-decoration-thickness:3px}.brand img:hover{scale:1.05}}
+input:focus,textarea:focus{box-shadow:4px 4px 0 var(--y)}
+.beam{opacity:.45;animation:beam 3s infinite}@keyframes beam{86%{opacity:.45}90%{opacity:1}}.bob{animation:bob 2.4s ease-in-out infinite alternate}.two2{animation-delay:-1.2s}@keyframes bob{to{transform:translateY(-8px)}}.focus{transform-origin:218px 112px;animation:focus 3s infinite}@keyframes focus{70%{transform:none}85%{transform:scale(.92)}}
+.hide{opacity:0;translate:0 60px}.rise{transition:opacity .7s,translate .7s cubic-bezier(.3,1.6,.4,1)}
+.bit{position:fixed;width:10px;height:10px;pointer-events:none;z-index:20}
+.dock{display:none}
+
+.page{display:none;padding-block:44px}
+[data-v=about] #p-about,[data-v=work] #p-work{display:block;animation:pop .5s}
+[data-v=about]>:is(.hero,main,.band,.sec:not(.contact)),[data-v=work]>:is(.hero,main,.band,.sec:not(.contact)){display:none}
+.intro{max-width:62ch;margin:-14px 0 24px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:20px;margin-bottom:0}
+.grid article{display:flex;flex-direction:column;gap:14px;align-items:flex-start;background:#fff;border:2px solid var(--ink);border-radius:22px;padding:26px;transition:translate .25s,box-shadow .25s}
+.grid article:hover{translate:0 -6px;box-shadow:7px 7px 0 var(--v)}
+.grid h3{font-size:28px}
+.tag{margin-top:auto;border:2px dashed var(--ink);border-radius:99px;padding:6px 14px;font-size:14px}
+.say{font:800 clamp(30px,5vw,58px)/1.15 "Bricolage Grotesque",sans-serif;margin:40px 0}
+.say span{opacity:.15;transition:opacity .3s,color .3s}
+.say span.lit{opacity:1;color:var(--v)}
+#p-about .band{margin-inline:calc(50% - 50vw)}
+.gap{margin-top:44px}
+.rev{transition:opacity .7s,translate .7s cubic-bezier(.3,1.6,.4,1)}
+.grid article.rev{transition:opacity .7s,translate .5s cubic-bezier(.3,1.6,.4,1),box-shadow .25s}
+.rev.wait{opacity:0;translate:0 60px}
+.way{border-left:6px solid var(--v);padding-left:24px}
+.way p{background:#fff;border:2px solid var(--ink);border-radius:18px;padding:20px;margin-bottom:14px}
+.way p:last-child{margin-bottom:0}
+.way b{display:block;font:800 24px "Bricolage Grotesque",sans-serif}
+
+@media(max-width:820px){.contact{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:720px){
+body{font-size:16px;padding-bottom:calc(82px + env(safe-area-inset-bottom,0px))}
+.wrap{padding-inline:18px}
+nav.wrap{padding-top:10px;padding-bottom:10px;gap:10px}
+.brand img{width:min(130px,36vw);max-height:38px}
+.menu{gap:12px;font-size:15px}
+.menu a[href="#services"],.menu .btn{display:none}
+.hero{min-height:0;padding:34px 0 52px}h1{font-size:clamp(30px,9.2vw,58px)}.lead{font-size:17px}
+.hero>.wrap>.row .btn,.end .btn,#whoBox .btn{width:100%;text-align:center}
+.tips{padding:18px;margin-top:32px;box-shadow:5px 5px 0 var(--y)}.tips .row{display:grid;grid-template-columns:1fr 1fr;gap:10px}.tips button{min-height:44px;padding:8px}
+.services,.sec{padding-block:40px}h2{font-size:32px;margin-bottom:22px;padding-bottom:10px}.sec>p,.intro{margin-top:-10px;margin-bottom:20px}
+.end{padding:28px 0 0}
+.gap{margin-top:36px}
+.say{margin:32px 0}
+.cards-stack{padding-bottom:0}
+.card{gap:20px;min-height:0;padding:20px;margin-bottom:20px;border-radius:22px}.card:last-child{margin-bottom:0}.art{height:200px;padding:14px}
+.venn button{width:min(32vw,140px);font-size:15px;padding:0;margin:0 -1.5vw}
+.venn:not(.in) button:first-child{--x:-3vw}.venn:not(.in) button:last-child{--x:3vw}
+.six{gap:14px}.flip{height:170px}.flip span:first-child{font-size:24px}
+.who{display:grid;grid-template-columns:1fr 1fr}.who button{min-height:46px;padding:9px}#whoBox{padding:22px;min-height:240px;box-shadow:5px 5px 0 var(--ink)}
+.steps{margin-bottom:24px}.steps li{padding:0 0 32px 68px;transform:translateX(14px)}.steps li:last-child{padding-bottom:0}.steps b{width:48px;height:48px}.steps:before,#fill{left:21px;top:18px}.steps h3{font-size:25px}
+.band{padding:9px 0}.band-track{font-size:18px}
+form{box-shadow:5px 5px 0 var(--v)}
+fieldset span{padding:10px 15px}
+.page{padding-block:32px}
+footer.wrap{padding-top:24px;padding-bottom:32px;margin-top:0}
+footer a{padding:10px 0}
+.dock{display:flex;gap:10px;position:fixed;left:0;right:0;bottom:0;z-index:8;background:#fff;border-top:2px solid var(--ink);padding:10px 14px calc(10px + env(safe-area-inset-bottom,0px))}
+.dock .btn{flex:1;text-align:center;padding:10px;box-shadow:none}
+}
+@media(max-width:520px){.two{grid-template-columns:1fr}form{padding:20px}}
+</style>
+</head>
+<body data-v="home">
+<header class="topbar">
+<nav class="wrap" aria-label="Primary navigation">
+<a class="brand" href="#home" aria-label="Admantra Media home"><img src="logo.jpg" alt="Admantra Media"></a>
+<div class="menu">
+<a href="#home">Home</a>
+<a href="#services">Services</a>
+<a href="#work">Our work</a>
+<a href="#about">About</a>
+<a class="btn alt" href="#contact">Contact us</a>
+</div>
+</nav>
+</header>
+
+<section class="hero">
+<canvas aria-hidden="true"></canvas>
+<div class="wrap">
+<h1>Make your brand the one people
+<span class="slot"><span><i>notice.</i><i>trust.</i><i>ask AI about.</i><i>buy from.</i><i>notice.</i></span></span></h1>
+<p class="lead">Ads, founder branding, AI search visibility and product shoots from one team, so every part of your marketing pulls in the same direction.</p>
+<div class="row"><a class="btn" href="tel:+917028937405">Call +91 70289 37405</a><a class="btn alt" href="#work">See our work</a></div>
+<div class="tips">
+<h3>What do you need most? Get a free tip.</h3>
+<div class="row">
+<button aria-pressed="false" data-t="Before raising your ad budget, check that conversions are tracked correctly. Then test several opening hooks and keep the ones that bring real enquiries.">More leads</button>
+<button aria-pressed="false" data-t="Pick three topics you want to be known for. Post about them every week, using real stories from your own work.">Trust</button>
+<button aria-pressed="false" data-t="Ask ChatGPT the question your buyer would ask. Note who it names, then publish clear pages that answer that question about your business.">AI visibility</button>
+<button aria-pressed="false" data-t="Shoot your product in use, not only on a plain backdrop. Buyers want to see its size and how it fits their life.">Better photos</button>
+</div>
+<p id="tip" aria-live="polite">Tap a goal and your tip appears here.</p>
+</div>
+</div>
+</section>
+
+<main id="services" class="services wrap">
+<h2>Four ways we help you grow</h2>
+<div class="cards-stack">
+<article class="card" style="--i:0;--bg2:#ffe1e1"><div><h3>Performance marketing</h3><p>Meta, Google and YouTube ads planned to lower the cost of winning each customer.</p><a class="btn" href="#contact" data-pick="Performance marketing">Ask about ads</a></div><div class="art" aria-hidden="true"><i class="bar" style="height:35%"></i><i class="bar" style="height:55%;animation-delay:.3s"></i><i class="bar" style="height:72%;animation-delay:.6s"></i><i class="bar" style="height:95%;animation-delay:.9s"></i></div></article>
+<article class="card" style="--i:1;--bg2:#ffe3df"><div><h3>Personal branding</h3><p>Turn your founder into a voice the industry remembers, trusts and buys from.</p><a class="btn" href="#contact" data-pick="Personal branding">Ask about branding</a></div><div class="art" aria-hidden="true"><i class="ring"></i><i class="face"></i></div></article>
+<article class="card" style="--i:2;--bg2:#d9f7ea"><div><h3>AI search ranking (GEO)</h3><p>Help ChatGPT, Gemini and Perplexity understand your brand, so they can recommend it.</p><a class="btn" href="#contact" data-pick="AI search ranking">Ask about AI search</a></div><div class="art chat" aria-hidden="true"><div>Which brand should I choose?</div><div>Here is one worth a look: yours.</div></div></article>
+<article class="card" style="--i:3;--bg2:#fff0bd"><div><h3>Product photoshoots</h3><p>Studio and lifestyle photos made for online catalogues and paid ads.</p><a class="btn" href="#contact" data-pick="Product photoshoot">Ask about shoots</a></div><div class="art" aria-hidden="true"><svg viewBox="0 0 340 200" width="100%" height="100%" stroke="#141113" stroke-width="3" stroke-linejoin="round"><path class="beam" d="M48 40 L250 70 L250 172 L90 172Z" fill="#ffd04a" stroke="none"/><path d="M40 50V180M20 188L40 168L60 188" fill="none"/><path d="M22 24l36 6-6 30-36-8z" fill="#fff"/><path d="M90 172H320"/><g class="bob"><rect x="146" y="52" width="22" height="20" fill="#141113"/><rect x="132" y="70" width="50" height="100" rx="14" fill="#cc1417"/><rect x="132" y="105" width="50" height="32" fill="#fff"/></g><g class="bob two2"><rect x="196" y="126" width="56" height="44" rx="10" fill="#ffe1e1"/><rect x="200" y="112" width="48" height="16" rx="4" fill="#141113"/></g><g class="bob"><rect x="266" y="96" width="44" height="74" rx="4" fill="#bff0dc"/><circle cx="288" cy="128" r="12" fill="#fff"/></g><path class="focus" d="M112 56V36h20M324 56V36h-20M112 168v20h20M324 168v20h-20" fill="none" stroke="#cc1417" stroke-width="4"/></svg><i class="flash"></i></div></article>
+</div>
+<div class="end"><h3>Also need a website or an ad film?</h3><div class="row"><a class="btn" href="#contact">Tell us about your project</a></div></div>
+</main>
+
+<section class="sec wrap"><h2>Creative, data and AI, working as one</h2><p>Separate vendors rarely talk to each other. Tap a circle to see what each part brings.</p><div class="venn"><button aria-pressed="false" data-m="Stories and visuals that make people stop and pay attention.">Creative</button><button aria-pressed="false" data-m="Numbers that show who to reach and which ads are working.">Data</button><button aria-pressed="false" data-m="Content that AI search tools can read and understand.">AI</button></div><p id="mix" aria-live="polite">Together, they help each campaign build on the last one.</p></section>
+<section class="sec wrap"><h2>Built for revenue, not just pretty decks</h2><p>Tap any card to see what it means for you.</p><div class="six"><button class="flip" aria-pressed="false"><span>Plans made for you</span><span aria-hidden="true">We build around your business, not a recycled template.</span></button><button class="flip" aria-pressed="false"><span>Creative meets numbers</span><span aria-hidden="true">Every idea is tested, so results decide what stays.</span></button><button class="flip" aria-pressed="false"><span>Experienced people</span><span aria-hidden="true">Senior specialists work directly on your account.</span></button><button class="flip" aria-pressed="false"><span>Strategy first</span><span aria-hidden="true">We check your costs and margins before spending on ads.</span></button><button class="flip" aria-pressed="false"><span>Ready for AI search</span><span aria-hidden="true">We structure your content so AI tools can find and cite it.</span></button><button class="flip" aria-pressed="false"><span>Focused on profit</span><span aria-hidden="true">We judge our work by business growth, not likes.</span></button></div><div class="end"><h3>Want to know which of these you are missing?</h3><div class="row"><a class="btn" href="tel:+917028937405">Call us to find out</a></div></div></section>
+<section class="sec wrap"><h2>Who we help</h2><p>Pick the one that sounds like you.</p><div class="who">
+<button aria-pressed="true" data-h="Founders and leaders" data-d="Build a personal brand that makes people trust you before the first meeting.">Founders</button>
+<button aria-pressed="false" data-h="Real estate and luxury" data-d="Reach serious buyers and investors, and turn their interest into site visits and calls.">Real estate</button>
+<button aria-pressed="false" data-h="Coaching and education" data-d="Earn trust with useful content, then guide people from a free session to enrolment.">Coaching</button>
+<button aria-pressed="false" data-h="Healthcare and MedTech" data-d="Help patients find you, understand your expertise and book an appointment.">Healthcare</button>
+<button aria-pressed="false" data-h="Tech startups" data-d="Explain your product clearly and bring in users and sales leads as you grow.">Startups</button>
+<button aria-pressed="false" data-h="Hospitality and lifestyle" data-d="Show the experience so well that guests want to book with you directly.">Hospitality</button>
+</div><div id="whoBox" aria-live="polite"><h3>Founders and leaders</h3><p>Build a personal brand that makes people trust you before the first meeting.</p><a class="btn" href="tel:+917028937405">Talk to us about your business</a></div></section>
+<section class="sec wrap"><h2>From first audit to scale in five steps</h2><p>You know what happens at each stage and where your money goes.</p><ol class="steps"><i id="fill" aria-hidden="true"></i>
+<li><b>1</b><h3>Discover</h3>We study your numbers, your market and where you stand today.</li>
+<li><b>2</b><h3>Strategise</h3>We agree on goals, audience, budget and channels.</li>
+<li><b>3</b><h3>Create</h3>We produce the ads, content and visuals.</li>
+<li><b>4</b><h3>Execute</h3>We launch the campaigns and track the results.</li>
+<li><b>5</b><h3>Optimise</h3>We keep what works, fix what doesn’t and grow the budget with care.</li></ol>
+<a class="btn" href="tel:+917028937405">Start with step one</a></section>
+
+<section class="page wrap" id="p-about" aria-label="About Admantra Media"><h2>Marketing with direction</h2><p class="intro">People find and choose businesses differently now, and AI search is part of that. We bring creative work, marketing data and new technology together so your brand is seen, trusted and chosen.</p><div class="grid"><article><h3>Strategy first</h3><p>We study your audience and numbers before we create anything.</p></article><article><h3>One joined team</h3><p>Our core team and specialist partners carry the plan through.</p></article><article><h3>Always improving</h3><p>We check results, find the gaps and fix them.</p></article></div><p class="say">We don’t believe in marketing for the sake of marketing. We believe in marketing with direction.</p>
+<div class="band red" aria-hidden="true"><div class="band-track"><span></span><span></span></div></div>
+<h2 class="gap">What has changed for your business</h2><div class="grid"><article class="rev"><h3>Attention is harder to earn</h3><p>People scroll past most of what they see. Your message has to be clear and worth stopping for.</p></article><article class="rev"><h3>Competition is louder</h3><p>Buyers compare many options. Trust and a clear identity help them pick you.</p></article><article class="rev"><h3>Search now includes AI</h3><p>People ask AI tools what to choose, so your brand needs to be easy for them to understand.</p></article></div>
+<h2 class="gap">How we work with you</h2><div class="way"><p class="rev"><b>We listen.</b> You tell us about your business, your buyers and your goals.</p><p class="rev"><b>We plan together.</b> You get a roadmap made for you before anything is produced.</p><p class="rev"><b>We build the right team.</b> Our core team works with specialist partners where your project needs them.</p><p class="rev"><b>We stay accountable.</b> We look at results with you and improve what falls short.</p></div>
+<div class="end rev"><h3>Have a goal in mind?</h3><div class="row"><a class="btn" href="#contact">Tell us about it</a><a class="btn alt" href="#work">See our work</a></div></div></section>
+
+<section class="page wrap" id="p-work" aria-label="Our work"><h2>People and brands we have worked with</h2><p class="intro">Real projects across home services, education, parenting and hospitality.</p><div class="grid">
+<article><h3>Service On Wheel</h3><p>Local SEO, creative campaigns and performance marketing for a household services platform.</p><span class="tag">Website / Instagram to be added</span></article>
+<article><h3>Dr. Amol Mourya</h3><p>Content and communication strategy for a real estate educator.</p><span class="tag">Website / Instagram to be added</span></article>
+<article><h3>Tiny Humans with Mokshi</h3><p>A digital identity built around parenting, childhood and family.</p><span class="tag">Website / Instagram to be added</span></article>
+<article><h3>Rajgarh Tiger Resort</h3><p>Promotional content and marketing concepts for a resort and villa plot project.</p><span class="tag">Website / Instagram to be added</span></article>
+<article><h3>Vide Academy</h3><p>Positioning and marketing foundation for a digital marketing and video editing institute.</p><span class="tag">Website / Instagram to be added</span></article>
+</div></section>
+
+<section class="sec wrap contact" id="contact"><div class="info"><h2>Let’s talk about your brand</h2><p>Tell us what you want to grow. Choose the way that suits you.</p>
+<div class="ways"><a href="tel:+917028937405"><small>Call us</small>+91 70289 37405</a><a href="mailto:admantramedia@gmail.com"><small>Email us</small>admantramedia@gmail.com</a><div><small>Find us</small>Trimurti Nagar, Nagpur</div></div></div>
+<form id="f"><h3>Send your enquiry</h3><div class="two"><label>Your name<input name="n" required autocomplete="name"></label><label>Phone number<input name="p" type="tel" required autocomplete="tel"></label></div>
+<fieldset><legend>I need help with</legend><label><input type="radio" name="s" value="Performance marketing"><span>Ads</span></label><label><input type="radio" name="s" value="Personal branding"><span>Branding</span></label><label><input type="radio" name="s" value="AI search ranking"><span>AI search</span></label><label><input type="radio" name="s" value="Product photoshoot"><span>Photoshoot</span></label><label><input type="radio" name="s" value="Something else" checked><span>Something else</span></label></fieldset>
+<label>Your message (optional)<textarea name="m" rows="3"></textarea></label><button class="btn">Email your enquiry</button><p id="sent" aria-live="polite">This opens your email app. Press send there to reach us.</p></form></section>
+
+<div class="dock"><a class="btn" href="tel:+917028937405">Call us</a><a class="btn alt" href="#contact">Send enquiry</a></div>
+<footer class="wrap"><p><a href="#services">Services</a><a href="#about">About us</a><a href="#work">Our work</a><a href="#contact">Contact</a></p><p>© 2026 Admantra Media. All rights reserved.</p></footer>
+
+<script>
+const out=document.getElementById('tip');
+document.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{
+  document.querySelectorAll('[data-t]').forEach(x=>x.setAttribute('aria-pressed',x===b));
+  out.innerHTML=b.dataset.t+' <a href="tel:+917028937405">Call us to apply it to your business</a>';
+  out.classList.remove('pop');void out.offsetWidth;out.classList.add('pop');
+});
+
+const c=document.querySelector('canvas'),g=c.getContext('2d'),hero=c.parentElement;
+let W=0,H=0,m=null;const col=['#cc1417','#ff6b6b','#ffd04a','#3ecf9a'];
+const P=Array.from({length:70},(_,i)=>({x:Math.random()*1200,y:Math.random()*700,vx:(Math.random()-.5)*.9,vy:(Math.random()-.5)*.9,r:3+Math.random()*7,c:col[i%4],star:i%4===0,ph:Math.random()*6.28}));
+const drawSpark=(x,y,r)=>{
+  const k=r*.32;
+  g.beginPath();
+  g.moveTo(x,y-r);g.quadraticCurveTo(x+k,y-k,x+r,y);
+  g.quadraticCurveTo(x+k,y+k,x,y+r);
+  g.quadraticCurveTo(x-k,y+k,x-r,y);
+  g.quadraticCurveTo(x-k,y-k,x,y-r);
+  g.closePath();g.fill();
+};
+const render=()=>{
+  if(!W||!H)return;
+  g.clearRect(0,0,W,H);
+  const t=performance.now()*.0025;
+  for(const p of P){
+    if(m){const dx=m.x-p.x,dy=m.y-p.y,d=Math.hypot(dx,dy)||1;if(d<260){p.vx+=dx/d*.12;p.vy+=dy/d*.12}}
+    p.vx*=.985;p.vy*=.985;p.vx+=(Math.random()-.5)*.08;p.vy+=(Math.random()-.5)*.08;
+    p.x=(p.x+p.vx+W)%W;p.y=(p.y+p.vy+H)%H;
+    g.fillStyle=p.c;
+    if(p.star){
+      g.globalAlpha=.45+.35*Math.abs(Math.sin(t+p.ph));
+      drawSpark(p.x,p.y,p.r*1.55);
+    }else{
+      g.globalAlpha=.55;
+      g.beginPath();g.arc(p.x,p.y,p.r,0,7);g.fill();
+    }
+  }
+};
+const size=()=>{
+  const nw=c.offsetWidth,nh=c.offsetHeight;
+  if(!nw||!nh)return;
+  const changed=nw!==W||nh!==H;
+  if(changed){
+    W=c.width=nw;H=c.height=nh;
+    P.forEach(p=>{p.x%=W;p.y%=H});
+  }
+  render();
+};
+size();addEventListener('resize',size);
+hero.onpointermove=e=>{const r=c.getBoundingClientRect();m={x:e.clientX-r.left,y:e.clientY-r.top}};
+hero.onpointerleave=()=>m=null;
+const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+(function draw(){
+  if(document.body.dataset.v==='home')render();
+  requestAnimationFrame(draw);
+})();
+
+document.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{
+  document.querySelectorAll('[data-m]').forEach(x=>x.setAttribute('aria-pressed',x===b));
+  document.getElementById('mix').textContent=b.dataset.m;
+});
+document.querySelectorAll('.flip').forEach(b=>b.onclick=()=>{
+  const on=b.getAttribute('aria-pressed')!=='true';
+  b.setAttribute('aria-pressed',on);
+  b.children[0].setAttribute('aria-hidden',on);
+  b.children[1].setAttribute('aria-hidden',!on);
+});
+const v=document.querySelector('.venn');
+new IntersectionObserver(e=>{if(e[0].isIntersecting)v.classList.add('in')},{threshold:.25}).observe(v);
+
+document.querySelectorAll('[data-h]').forEach(b=>b.onclick=()=>{
+  document.querySelectorAll('[data-h]').forEach(x=>x.setAttribute('aria-pressed',x===b));
+  const x=document.getElementById('whoBox');
+  x.querySelector('h3').textContent=b.dataset.h;
+  x.querySelector('p').textContent=b.dataset.d;
+  x.classList.remove('pop');void x.offsetWidth;x.classList.add('pop');
+});
+
+const ol=document.querySelector('.steps'),fill=document.getElementById('fill'),lis=[...ol.querySelectorAll('li')];
+const run=()=>{
+  if(!ol.offsetParent)return;
+  const mid=innerHeight*.7;
+  const first=lis[0].querySelector('b').getBoundingClientRect();
+  const last=lis[lis.length-1].querySelector('b').getBoundingClientRect();
+  const start=first.top+first.height/2,end=last.top+last.height/2,maxH=Math.max(0,end-start);
+  ol.style.setProperty('--track',maxH+'px');
+  fill.style.height=Math.max(0,Math.min(maxH,mid-start))+'px';
+  lis.forEach(l=>l.classList.toggle('on',l.getBoundingClientRect().top<mid));
+};
+addEventListener('scroll',run,{passive:true});addEventListener('resize',run);run();
+
+document.getElementById('f').onsubmit=e=>{
+  e.preventDefault();
+  const d=new FormData(e.target),a=document.createElement('a');
+  a.href='mailto:admantramedia@gmail.com?subject='+encodeURIComponent('Website enquiry from '+d.get('n'))+'&body='+encodeURIComponent('Name: '+d.get('n')+'\nPhone: '+d.get('p')+'\nService: '+d.get('s')+'\nMessage: '+d.get('m'));
+  a.click();
+  document.getElementById('sent').textContent='Press send in your email app. If nothing opened, email admantramedia@gmail.com or call us.';
+};
+
+const secs=document.querySelectorAll('main.services,section.sec');
+const words=['Ads that sell ✦ Brands people trust ✦ Found by AI ✦ Photos that pop ✦ ','Think ✦ Create ✦ Launch ✦ Improve ✦ Grow ✦ '];
+secs.forEach((s,i)=>{
+  if(s.tagName==='SECTION')s.classList.add(i%2?'a':'b');
+  if(i===0||s.id==='contact'){
+    const d=document.createElement('div');
+    d.className='band'+(s.id==='contact'?' red':'');
+    d.setAttribute('aria-hidden','true');
+    const t=words[s.id==='contact'?1:0].repeat(4);
+    d.innerHTML='<div class="band-track"><span>'+t+'</span><span>'+t+'</span></div>';
+    s.before(d);
+  }
+});
+const aboutTrack=document.querySelector('#p-about .band-track');
+const aboutText='Seen ✦ Trusted ✦ Chosen ✦ '.repeat(8);
+aboutTrack.children[0].textContent=aboutText;
+aboutTrack.children[1].textContent=aboutText;
+
+const bar=document.createElement('div');bar.id='bar';document.body.append(bar);
+const updateBar=()=>{
+  const max=document.documentElement.scrollHeight-innerHeight;
+  bar.style.transform='scaleX('+(max>0?Math.min(1,Math.max(0,scrollY/max)):0)+')';
+};
+addEventListener('scroll',updateBar,{passive:true});addEventListener('resize',updateBar);
+
+const say=document.querySelector('.say');
+say.innerHTML=say.textContent.split(' ').map(w=>'<span>'+w+'</span>').join(' ');
+const light=()=>{
+  const r=say.getBoundingClientRect();
+  if(!r.height)return;
+  const n=Math.max(0,(innerHeight*.85-r.top)/(innerHeight*.45))*say.children.length;
+  [...say.children].forEach((w,i)=>w.classList.toggle('lit',still||i<n));
+};
+addEventListener('scroll',light,{passive:true});addEventListener('resize',light);
+
+if(!still){
+  const io=new IntersectionObserver(es=>es.forEach(e=>{
+    if(!e.isIntersecting)return;
+    const t=e.target;io.unobserve(t);
+    if(t.tagName==='H2')t.classList.add('seen');
+    else{t.classList.remove('hide');setTimeout(()=>t.classList.remove('rise'),900)}
+  }),{threshold:.15});
+  document.querySelectorAll('h2').forEach(h=>io.observe(h));
+  document.querySelectorAll('.six .flip,#whoBox,.contact form,.info').forEach(x=>{x.classList.add('hide','rise');io.observe(x)});
+
+  const see=new IntersectionObserver(es=>es.forEach(e=>{
+    if(e.isIntersecting){e.target.classList.remove('wait');see.unobserve(e.target)}
+  }),{threshold:.15});
+  document.querySelectorAll('.rev').forEach(x=>{x.classList.add('wait');see.observe(x)});
+
+  document.querySelectorAll('.btn').forEach(b=>b.addEventListener('click',e=>{
+    if(b.form&&!b.form.checkValidity())return;
+    const r=b.getBoundingClientRect(),x=e.clientX||r.x+r.width/2,y=e.clientY||r.y;
+    for(let i=0;i<24;i++){
+      const p=document.createElement('i');p.className='bit';
+      p.style.cssText='left:'+x+'px;top:'+y+'px;background:'+col[i%4];
+      document.body.append(p);
+      p.animate([{},{transform:'translate('+(Math.random()-.5)*220+'px,'+(Math.random()-.6)*220+'px) rotate(540deg)',opacity:0}],800).onfinish=()=>p.remove();
+    }
+  }));
+}else{
+  document.querySelectorAll('h2').forEach(h=>h.classList.add('seen'));
+}
+
+const setActiveNav=targetHash=>{
+  document.querySelectorAll('.menu a').forEach(a=>{
+    const active=a.getAttribute('href')===targetHash;
+    a.classList.toggle('on',active);
+    if(active)a.setAttribute('aria-current','page');
+    else a.removeAttribute('aria-current');
+  });
+};
+
+const route=()=>{
+  const h=location.hash.slice(1);
+  if(h==='contact'){
+    if(!document.body.dataset.v)document.body.dataset.v='home';
+    setActiveNav('#contact');
+    requestAnimationFrame(()=>{
+      document.getElementById('contact').scrollIntoView();
+      run();light();updateBar();
+    });
+    return;
+  }
+  const v=h==='about'||h==='work'?h:'home';
+  document.body.dataset.v=v;
+  setActiveNav(h==='services'?'#services':'#'+v);
+  requestAnimationFrame(()=>{
+    if(v==='home'){
+      size();
+      const t=h&&document.getElementById(h);
+      if(t)t.scrollIntoView();else scrollTo({top:0,behavior:'auto'});
+    }else{
+      scrollTo({top:0,behavior:'auto'});
+    }
+    run();light();updateBar();
+  });
+};
+addEventListener('hashchange',route);route();
+
+document.querySelectorAll('[data-pick]').forEach(a=>a.addEventListener('click',()=>{
+  const r=document.querySelector('input[value="'+a.dataset.pick+'"]');
+  if(r)r.checked=true;
+  if(location.hash==='#contact'){
+    setActiveNav('#contact');
+    document.getElementById('contact').scrollIntoView();
+  }
+}));
+</script>
+</body>
+</html>
